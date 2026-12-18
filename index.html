@@ -1,14 +1,10 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ARCHIVAL GALLERY // DOC-ID POSTER-01</title>
   <style>
-    /* ============================================================
-       PAPER-OS / NOTHING OS ARCHIVAL POSTER DESIGN SYSTEM
-       100% Static Vanilla CSS — Zero External Dependencies
-    ============================================================ */
     :root {
       --bg: #F4F3EE;
       --dot: #D5D3CA;
@@ -40,11 +36,7 @@
       --border-heavy: 2px solid #EAE8E1;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       min-height: 100%;
@@ -54,456 +46,222 @@
       color: var(--ink);
       font-family: var(--font-sans);
       line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
     }
 
-    .poster-shell {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px 16px 36px;
-    }
+    .poster-shell { max-width: 1200px; margin: 0 auto; padding: 20px 16px 36px; }
 
-    /* ---------------- HEADER STRIP ---------------- */
     .header-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: var(--border-heavy);
-      margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 12px; border-bottom: var(--border-heavy); margin-bottom: 20px;
     }
 
     .header-meta {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     }
 
     .dot-indicator {
-      width: 9px;
-      height: 9px;
-      background-color: var(--accent);
-      border-radius: 50%;
-      display: inline-block;
-      flex-shrink: 0;
+      width: 9px; height: 9px; background-color: var(--accent);
+      border-radius: 50%; display: inline-block; flex-shrink: 0;
     }
 
     .stamp-badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      border: 1.5px solid var(--accent);
-      padding: 4px 10px;
-      border-radius: var(--radius);
-      background: var(--card);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+      border: 1.5px solid var(--accent); padding: 4px 10px;
+      border-radius: var(--radius); background: var(--card);
     }
 
-    /* ---------------- HERO MODULE ---------------- */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
+    .hero-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin-bottom: 20px; }
 
     .card {
-      background: var(--card);
-      border: var(--border-heavy);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 20px;
+      background: var(--card); border: var(--border-heavy);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px;
     }
 
-    .card-alt {
-      background: var(--card-alt);
-    }
+    .card-alt { background: var(--card-alt); }
 
     .section-code {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 8px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted);
+      display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
     }
 
-    .section-code .tag-red {
-      color: var(--accent);
-    }
+    .section-code .tag-red { color: var(--accent); }
 
     .hero-title {
-      font-size: clamp(28px, 4.5vw, 48px);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      line-height: 1.05;
-      margin-bottom: 10px;
+      font-size: clamp(28px, 4.5vw, 48px); font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.05; margin-bottom: 10px;
     }
 
-    .hero-sub {
-      font-size: 14px;
-      color: var(--ink-muted);
-      max-width: 60ch;
-    }
+    .hero-sub { font-size: 14px; color: var(--ink-muted); max-width: 60ch; }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      height: 100%;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; height: 100%; }
 
     .stat-box {
-      border: var(--border);
-      border-radius: var(--radius);
-      background: var(--card-alt);
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      border: var(--border); border-radius: var(--radius); background: var(--card-alt);
+      padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between;
     }
 
     .stat-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted);
     }
 
     .stat-value {
-      font-family: var(--font-mono);
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      margin-top: 4px;
+      font-family: var(--font-mono); font-size: 24px; font-weight: 800;
+      letter-spacing: 0.04em; margin-top: 4px;
     }
 
-    /* ---------------- CONTROL / UPLOAD TOOLBAR ---------------- */
     .toolbar-card {
-      margin-bottom: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
+      margin-bottom: 20px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px;
     }
 
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
     .btn {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 9px 14px;
-      border: var(--border);
-      border-radius: var(--radius);
-      background: var(--card);
-      color: var(--ink);
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.08s ease;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; padding: 9px 14px;
+      border: var(--border); border-radius: var(--radius); background: var(--card);
+      color: var(--ink); cursor: pointer; box-shadow: var(--shadow-sm);
+      display: inline-block; user-select: none; text-align: center;
     }
 
-    .btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: none;
-    }
+    .btn:active { transform: translate(2px, 2px); box-shadow: none; }
+    .btn-accent { background: var(--accent); color: #FFFFFF; border-color: var(--ink); }
 
-    .btn-primary {
-      background: var(--ink);
-      color: var(--card);
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #FFFFFF;
-      border-color: var(--ink);
+    .sr-file-input {
+      position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; z-index: -1;
     }
 
     .search-input {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 9px 12px;
-      border: var(--border);
-      border-radius: var(--radius);
-      background: var(--card-alt);
-      color: var(--ink);
-      min-width: 220px;
-      outline: none;
+      font-family: var(--font-mono); font-size: 12px; padding: 9px 12px;
+      border: var(--border); border-radius: var(--radius); background: var(--card-alt);
+      color: var(--ink); min-width: 220px; outline: none;
     }
 
-    .search-input:focus {
-      border-color: var(--accent);
+    .search-input:focus { border-color: var(--accent); }
+
+    .status-line {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      color: var(--accent); margin-bottom: 12px; min-height: 16px;
     }
 
-    /* ---------------- DROPZONE ---------------- */
     .dropzone {
-      border: 2px dashed var(--ink);
-      border-radius: var(--radius);
-      background: var(--card-alt);
-      padding: 18px;
-      text-align: center;
-      margin-bottom: 20px;
-      cursor: pointer;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.05em;
+      display: block; border: 2px dashed var(--ink); border-radius: var(--radius);
+      background: var(--card-alt); padding: 18px; text-align: center;
+      margin-bottom: 14px; cursor: pointer; font-family: var(--font-mono);
+      font-size: 12px; letter-spacing: 0.05em;
     }
 
-    .dropzone.dragover {
-      border-color: var(--accent);
-      background: var(--card);
-    }
+    .dropzone.dragover { border-color: var(--accent); background: var(--card); }
+    .dropzone strong { color: var(--accent); }
 
-    .dropzone strong {
-      color: var(--accent);
-    }
-
-    /* ---------------- GALLERY BENTO GRID ---------------- */
     .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px; margin-bottom: 24px;
     }
 
     .photo-card {
-      background: var(--card);
-      border: var(--border-heavy);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      break-inside: avoid;
-      page-break-inside: avoid;
+      background: var(--card); border: var(--border-heavy); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
+      break-inside: avoid; page-break-inside: avoid;
     }
 
     .photo-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 12px;
-      border-bottom: var(--border);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: var(--card-alt);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 12px; border-bottom: var(--border); font-family: var(--font-mono);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; background: var(--card-alt);
     }
 
-    .photo-index {
-      color: var(--accent);
-    }
+    .photo-index { color: var(--accent); }
 
     .photo-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: var(--bg);
-      overflow: hidden;
-      cursor: zoom-in;
-      border-bottom: var(--border);
+      position: relative; width: 100%; aspect-ratio: 4 / 3;
+      background: var(--bg); overflow: hidden; cursor: zoom-in; border-bottom: var(--border);
     }
 
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .photo-body {
-      padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
+      padding: 12px; display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 8px;
     }
 
-    .photo-title {
-      font-size: 13px;
-      font-weight: 700;
-      word-break: break-word;
-    }
-
+    .photo-title { font-size: 13px; font-weight: 700; word-break: break-word; }
     .photo-meta {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--ink-muted);
-      margin-top: 3px;
-      text-transform: uppercase;
+      font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted);
+      margin-top: 3px; text-transform: uppercase;
     }
 
     .btn-del {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 4px 7px;
-      border: var(--border);
-      border-radius: var(--radius);
-      background: transparent;
-      color: var(--accent);
-      cursor: pointer;
-      flex-shrink: 0;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      padding: 4px 7px; border: var(--border); border-radius: var(--radius);
+      background: transparent; color: var(--accent); cursor: pointer; flex-shrink: 0;
     }
 
-    .btn-del:hover {
-      background: var(--accent);
-      color: #FFFFFF;
-    }
+    .btn-del:hover { background: var(--accent); color: #FFFFFF; }
 
     .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px 20px;
-      border: var(--border-heavy);
-      border-radius: var(--radius);
-      background: var(--card);
-      box-shadow: var(--shadow);
-      font-family: var(--font-mono);
-      font-size: 13px;
+      grid-column: 1 / -1; text-align: center; padding: 36px 20px;
+      border: var(--border-heavy); border-radius: var(--radius);
+      background: var(--card); box-shadow: var(--shadow);
+      font-family: var(--font-mono); font-size: 13px;
     }
 
-    /* ---------------- LIGHTBOX ---------------- */
     .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 17, 17, 0.92);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 999;
+      position: fixed; inset: 0; background: rgba(17, 17, 17, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999;
     }
 
-    .lightbox.open {
-      display: flex;
-    }
+    .lightbox.open { display: flex; }
 
     .lightbox-inner {
-      max-width: 960px;
-      width: 100%;
-      background: var(--card);
-      border: var(--border-heavy);
-      border-radius: var(--radius);
-      box-shadow: 5px 5px 0 var(--accent);
-      overflow: hidden;
+      max-width: 960px; width: 100%; background: var(--card);
+      border: var(--border-heavy); border-radius: var(--radius);
+      box-shadow: 5px 5px 0 var(--accent); overflow: hidden;
     }
 
     .lightbox-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 14px;
-      border-bottom: var(--border);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      background: var(--card-alt);
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;
+      padding: 10px 14px; border-bottom: var(--border); font-family: var(--font-mono);
+      font-size: 12px; font-weight: 700; text-transform: uppercase; background: var(--card-alt);
     }
 
     .lightbox-img-wrap {
-      background: #0D0D0C;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #0D0D0C; display: flex; align-items: center; justify-content: center;
       max-height: 75vh;
     }
 
-    .lightbox-img-wrap img {
-      max-width: 100%;
-      max-height: 75vh;
-      object-fit: contain;
-      display: block;
-    }
+    .lightbox-img-wrap img { max-width: 100%; max-height: 75vh; object-fit: contain; display: block; }
 
-    /* ---------------- FOOTER STRIP ---------------- */
     .footer-bar {
-      border-top: var(--border-heavy);
-      padding-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
+      border-top: var(--border-heavy); padding-top: 12px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 10px; font-family: var(--font-mono);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--ink-muted);
     }
 
-    /* ---------------- RESPONSIVE ---------------- */
     @media (max-width: 760px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .search-input {
-        width: 100%;
-      }
+      .hero-grid { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
     }
 
-    /* ---------------- PRINT-READY OPTIMIZATION ---------------- */
-    @page {
-      size: A4;
-      margin: 12mm;
-    }
-
+    @page { size: A4; margin: 12mm; }
     @media print {
-      html, body {
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .poster-shell {
-        max-width: 100%;
-        padding: 0;
-      }
-      .gallery-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-      }
-      .card, .photo-card {
-        box-shadow: 2px 2px 0 #111111;
-        break-inside: avoid;
-      }
+      html, body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .no-print { display: none !important; }
+      .poster-shell { max-width: 100%; padding: 0; }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .card, .photo-card { box-shadow: 2px 2px 0 #111111; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
   <div class="poster-shell">
-
-    <!-- TOP ARCHIVAL HEADER STRIP -->
     <header class="header-bar">
       <div class="header-meta">
         <span class="dot-indicator"></span>
@@ -514,7 +272,6 @@
       <div class="stamp-badge">STATUS: LIVE // VERIFIED</div>
     </header>
 
-    <!-- HERO & METADATA BENTO -->
     <section class="hero-grid">
       <div class="card">
         <div class="section-code"><span class="tag-red">01 //</span> OVERVIEW</div>
@@ -547,47 +304,44 @@
       </div>
     </section>
 
-    <!-- TOOLBAR GUI -->
     <section class="card toolbar-card no-print">
       <div class="btn-group">
-        <button class="btn btn-accent" id="btn-upload">+ Upload Photos</button>
-        <input type="file" id="file-input" accept="image/*" multiple hidden />
-        <button class="btn" id="btn-theme">E-Ink Dark</button>
-        <button class="btn" id="btn-print">Print Poster</button>
-        <button class="btn" id="btn-clear-local">Clear Local</button>
+        <label for="file-input" class="btn btn-accent">+ Upload Photos</label>
+        <input type="file" id="file-input" class="sr-file-input" accept="image/*" multiple />
+        <button type="button" class="btn" id="btn-theme">E-Ink Dark</button>
+        <button type="button" class="btn" id="btn-print">Print Poster</button>
+        <button type="button" class="btn" id="btn-clear-local">Clear Local</button>
       </div>
       <input type="text" id="search-input" class="search-input" placeholder="Search page title..." />
     </section>
 
-    <!-- DRAG & DROP ZONE -->
-    <div class="dropzone no-print" id="dropzone">
-      DRAG &amp; DROP 15–20 PHOTOS HERE OR <strong>CLICK TO BROWSE</strong><br />
-      <span style="font-size:10px; opacity:0.8;">(Browser uploads stay on this device. For worldwide URL access, add files to the GitHub <code>images/</code> folder &amp; list them in <code>STATIC_PHOTOS</code>.)</span>
-    </div>
+    <label for="file-input" class="dropzone no-print" id="dropzone">
+      DRAG &amp; DROP 15–20 PHOTOS HERE OR <strong>TAP TO BROWSE</strong><br />
+      <span style="font-size:10px; opacity:0.8;">(Browser uploads are saved safely on this device via IndexedDB. For worldwide URL access, add files to GitHub <code>images/</code> folder &amp; list them in <code>STATIC_PHOTOS</code>.)</span>
+    </label>
 
-    <!-- MAIN GALLERY GRID -->
+    <div class="status-line no-print" id="status-line"></div>
+
     <div class="section-code" style="margin-bottom: 12px;">
       <span class="dot-indicator"></span>
       <span class="tag-red">03 //</span> INDEXED PAGES &amp; SHEETS
     </div>
     <main class="gallery-grid" id="gallery-grid"></main>
 
-    <!-- ARCHIVAL FOOTER -->
     <footer class="footer-bar">
       <span>ARCHIVAL PAPER UI // PRINT READY</span>
       <span id="footer-date">SYNC // STATIC HTML + CSS + JS</span>
     </footer>
   </div>
 
-  <!-- FULLSCREEN LIGHTBOX -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
     <div class="lightbox-inner">
       <div class="lightbox-bar">
         <span id="lb-title">PAGE PREVIEW</span>
         <div class="btn-group">
-          <button class="btn" id="lb-prev">&lt; Prev</button>
-          <button class="btn" id="lb-next">Next &gt;</button>
-          <button class="btn btn-accent" id="lb-close">Close [ESC]</button>
+          <button type="button" class="btn" id="lb-prev">&lt; Prev</button>
+          <button type="button" class="btn" id="lb-next">Next &gt;</button>
+          <button type="button" class="btn btn-accent" id="lb-close">Close</button>
         </div>
       </div>
       <div class="lightbox-img-wrap">
@@ -598,66 +352,127 @@
 
   <script>
     /* ============================================================
-       STEP 1: APNI GITHUB PHOTOS YAHAN ADD KAREIN
-       GitHub repo mein ek "images" folder banayein aur apni 15-20
-       photos (e.g., 1.jpg, 2.jpg ...) wahan upload karke niche
-       list mein naam likh dein. Fir har kisi ko URL par dikhegi.
+       WORLDWIDE ACCESS: GitHub ke images/ folder mein photos upload
+       karke unke naam yahan likhein.
     ============================================================ */
     const STATIC_PHOTOS = [
-      // Example — apne actual file names ke saath uncomment karein:
-      // { title: "Page 01 - Cover", src: "images/1.jpg" },
-      // { title: "Page 02 - Details", src: "images/2.jpg" },
-      // { title: "Page 03 - Chart", src: "images/3.jpg" },
+      // { title: "Page 01", src: "images/1.jpg" },
+      // { title: "Page 02", src: "images/2.jpg" },
     ];
 
-    const STORAGE_KEY = "paper_os_local_photos_v1";
+    const DB_NAME = "paper_os_archive_db";
+    const STORE_NAME = "photos";
+    let db = null;
     let localPhotos = [];
     let currentItems = [];
     let lightboxIndex = 0;
-
-    // Load local browser-uploaded photos
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) localPhotos = JSON.parse(saved);
-    } catch (e) {
-      localPhotos = [];
-    }
 
     const grid = document.getElementById("gallery-grid");
     const fileInput = document.getElementById("file-input");
     const dropzone = document.getElementById("dropzone");
     const searchInput = document.getElementById("search-input");
+    const statusLine = document.getElementById("status-line");
     const btnTheme = document.getElementById("btn-theme");
     const lightbox = document.getElementById("lightbox");
     const lbImg = document.getElementById("lb-img");
     const lbTitle = document.getElementById("lb-title");
 
-    function pad(n) {
-      return String(n).padStart(2, "0");
+    function pad(n) { return String(n).padStart(2, "0"); }
+    function setStatus(msg) { statusLine.textContent = msg; }
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(STORE_NAME)) {
+            database.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true });
+          }
+        };
+        req.onsuccess = (e) => resolve(e.target.result);
+        req.onerror = (e) => reject(e.target.error);
+      });
     }
 
-    function saveLocal() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(localPhotos));
-      } catch (e) {
-        alert("Browser storage full hai! Jyada photos ke liye unhe GitHub ke images/ folder mein daalein.");
-      }
+    function loadLocalFromDB() {
+      return new Promise((resolve) => {
+        if (!db) return resolve([]);
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => resolve([]);
+      });
+    }
+
+    function addLocalToDB(photo) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const req = tx.objectStore(STORE_NAME).add(photo);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function deleteLocalFromDB(id) {
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+      });
+    }
+
+    function clearAllLocalDB() {
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).clear();
+        tx.oncomplete = () => resolve();
+      });
+    }
+
+    // Mobile-friendly compression (keeps images sharp, reduces size for fast loading)
+    function compressImage(file, maxDim = 1600, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
 
     function getAllItems() {
       const repoItems = STATIC_PHOTOS.map((p, i) => ({
-        id: "repo-" + i,
         title: p.title || ("Page " + pad(i + 1)),
         src: p.src,
         source: "REPO",
-        localIndex: -1
+        dbId: null
       }));
       const uploadedItems = localPhotos.map((p, i) => ({
-        id: "local-" + i,
         title: p.title || ("Upload " + pad(i + 1)),
         src: p.src,
         source: "LOCAL",
-        localIndex: i
+        dbId: p.id
       }));
       return [...repoItems, ...uploadedItems];
     }
@@ -665,9 +480,7 @@
     function render() {
       const query = searchInput.value.trim().toLowerCase();
       const all = getAllItems();
-      currentItems = query
-        ? all.filter((item) => item.title.toLowerCase().includes(query))
-        : all;
+      currentItems = query ? all.filter((i) => i.title.toLowerCase().includes(query)) : all;
 
       document.getElementById("stat-total").textContent = pad(all.length);
       document.getElementById("stat-repo").textContent = pad(STATIC_PHOTOS.length);
@@ -679,7 +492,7 @@
         grid.innerHTML = `
           <div class="empty-state">
             <strong>NO PAGES INDEXED YET</strong><br />
-            Upar <b>+ Upload Photos</b> button dabakar photos add karein, ya GitHub ke <code>images/</code> folder mein photos upload karke <code>STATIC_PHOTOS</code> list mein naam daalein.
+            Upar <b>+ Upload Photos</b> button dabakar photos add karein.
           </div>
         `;
         return;
@@ -699,32 +512,125 @@
           <div class="photo-body">
             <div>
               <div class="photo-title">${item.title}</div>
-              <div class="photo-meta">CLICK TO EXPAND</div>
+              <div class="photo-meta">TAP TO EXPAND</div>
             </div>
-            ${item.source === "LOCAL" ? `<button class="btn-del no-print" data-del="${item.localIndex}">DEL</button>` : ""}
+            ${item.source === "LOCAL" ? `<button type="button" class="btn-del no-print" data-id="${item.dbId}">DEL</button>` : ""}
           </div>
         `;
         grid.appendChild(card);
       });
 
-      // Bind image open
       grid.querySelectorAll(".photo-frame").forEach((frame) => {
-        frame.addEventListener("click", () => {
-          openLightbox(Number(frame.dataset.idx));
-        });
+        frame.addEventListener("click", () => openLightbox(Number(frame.dataset.idx)));
       });
 
-      // Bind delete
       grid.querySelectorAll(".btn-del").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
+        btn.addEventListener("click", async (e) => {
           e.stopPropagation();
-          const li = Number(btn.dataset.del);
-          localPhotos.splice(li, 1);
-          saveLocal();
+          await deleteLocalFromDB(Number(btn.dataset.id));
+          localPhotos = await loadLocalFromDB();
           render();
+          setStatus("Photo deleted.");
         });
       });
     }
 
-    function handleFiles(files) {
-      const imgs = Array.from(file
+    async function handleFiles(files) {
+      const imgs = Array.from(files).filter((f) => f.type.startsWith("image/") || /\.(jpe?g|png|webp|gif)$/i.test(f.name));
+      if (imgs.length === 0) {
+        setStatus("Koi valid image file select nahi hui.");
+        return;
+      }
+
+      for (let i = 0; i < imgs.length; i++) {
+        const file = imgs[i];
+        setStatus(`SAVING ${i + 1} / ${imgs.length} ...`);
+        try {
+          const compressed = await compressImage(file);
+          const cleanName = file.name.replace(/\.[^/.]+$/, "");
+          await addLocalToDB({ title: cleanName, src: compressed, createdAt: Date.now() });
+        } catch (err) {
+          setStatus(`Error saving ${file.name}`);
+        }
+      }
+
+      localPhotos = await loadLocalFromDB();
+      render();
+      setStatus(`DONE // ${imgs.length} photo(s) saved.`);
+      setTimeout(() => setStatus(""), 3500);
+    }
+
+    function openLightbox(idx) {
+      if (!currentItems[idx]) return;
+      lightboxIndex = idx;
+      lbImg.src = currentItems[idx].src;
+      lbTitle.textContent = `#${pad(idx + 1)} // ${currentItems[idx].title}`;
+      lightbox.classList.add("open");
+    }
+
+    function closeLightbox() { lightbox.classList.remove("open"); }
+
+    document.getElementById("lb-close").addEventListener("click", closeLightbox);
+    document.getElementById("lb-prev").addEventListener("click", () => {
+      openLightbox((lightboxIndex - 1 + currentItems.length) % currentItems.length);
+    });
+    document.getElementById("lb-next").addEventListener("click", () => {
+      openLightbox((lightboxIndex + 1) % currentItems.length);
+    });
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") openLightbox((lightboxIndex - 1 + currentItems.length) % currentItems.length);
+      if (e.key === "ArrowRight") openLightbox((lightboxIndex + 1) % currentItems.length);
+    });
+
+    fileInput.addEventListener("change", (e) => {
+      handleFiles(e.target.files);
+      fileInput.value = "";
+    });
+
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      handleFiles(e.dataTransfer.files);
+    });
+
+    document.getElementById("btn-print").addEventListener("click", () => window.print());
+
+    document.getElementById("btn-clear-local").addEventListener("click", async () => {
+      if (localPhotos.length === 0) return;
+      if (confirm("Saari browser-uploaded photos hatani hain?")) {
+        await clearAllLocalDB();
+        localPhotos = [];
+        render();
+        setStatus("All local photos cleared.");
+      }
+    });
+
+    btnTheme.addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      btnTheme.textContent = isDark ? "E-Ink Dark" : "Light Paper";
+      document.getElementById("stat-mode").textContent = isDark ? "LGT" : "DRK";
+    });
+
+    searchInput.addEventListener("input", render);
+
+    document.getElementById("footer-date").textContent = `BUILD // ${new Date().toISOString().slice(0, 10)}`;
+
+    (async () => {
+      try {
+        db = await openDB();
+        localPhotos = await loadLocalFromDB();
+      } catch (e) {
+        setStatus("Storage init issue — try refreshing.");
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
